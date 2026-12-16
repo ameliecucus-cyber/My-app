@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Daymark</string>
+    <string name="notification_channel_name">Task Deadlines</string>
+    <string name="notification_channel_desc">Alerts for upcoming and due daily task deadlines</string>
+    <string name="action_mark_done">Mark Done</string>
+    <string name="action_snooze_15m">Snooze 15m</string>
+    <string name="cd_toggle_theme">Switch appearance theme</string>
+    <string name="cd_open_settings">Open settings</string>
+    <string name="cd_add_task">Add new task</string>
+    <string name="cd_search_tasks">Search tasks</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_delete_task">Delete task</string>
+    <string name="cd_complete_task">Toggle task completion</string>
+    <string name="cd_empty_tasks">No tasks illustration</string>
+</resources>

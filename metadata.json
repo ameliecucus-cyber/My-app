@@ -1,0 +1,6 @@
+{
+  "name": "Daymark",
+  "description": "A clean daily task manager with deadline reminders and dark mode support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
