@@ -22,6 +22,7 @@ import androidx.compose.material.icons.rounded.BrightnessAuto
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.DeleteSweep
+import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -39,12 +40,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.data.AppLanguage
 import com.example.data.ReminderLeadTime
 import com.example.data.ThemeMode
 import com.example.data.UserPreferences
+import com.example.ui.appString
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -53,6 +55,7 @@ fun SettingsSheet(
     completedCount: Int,
     hasNotificationPermission: Boolean,
     onSelectThemeMode: (ThemeMode) -> Unit,
+    onSelectLanguage: (AppLanguage) -> Unit,
     onToggleNotifications: (Boolean) -> Unit,
     onSelectDefaultReminder: (Int) -> Unit,
     onRequestPermission: () -> Unit,
@@ -81,14 +84,14 @@ fun SettingsSheet(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "Appearance & Alerts",
+                    text = appString(R.string.settings_title),
                     style = MaterialTheme.typography.headlineSmall,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 IconButton(onClick = onDismiss) {
                     Icon(
                         imageVector = Icons.Rounded.Close,
-                        contentDescription = stringResource(R.string.cd_close),
+                        contentDescription = appString(R.string.cd_close),
                         modifier = Modifier.size(22.dp)
                     )
                 }
@@ -96,9 +99,71 @@ fun SettingsSheet(
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            // Language selector
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    imageVector = Icons.Rounded.Language,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = appString(R.string.settings_language),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                AppLanguage.entries.forEach { lang ->
+                    val selected = (preferences.selectedLanguage ?: AppLanguage.ENGLISH) == lang
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = if (selected) {
+                            MaterialTheme.colorScheme.primaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)
+                        },
+                        border = if (selected) {
+                            BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary)
+                        } else {
+                            null
+                        },
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(50.dp)
+                            .clickable { onSelectLanguage(lang) }
+                            .testTag("settings_language_${lang.tag}")
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center,
+                            modifier = Modifier.padding(horizontal = 10.dp)
+                        ) {
+                            Text(
+                                text = lang.nativeName,
+                                style = MaterialTheme.typography.labelLarge,
+                                color = if (selected) {
+                                    MaterialTheme.colorScheme.onPrimaryContainer
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                }
+                            )
+                        }
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(20.dp))
+
             // Theme selector
             Text(
-                text = "Theme",
+                text = appString(R.string.settings_theme),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurface
             )
@@ -150,7 +215,7 @@ fun SettingsSheet(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = mode.label,
+                                text = appString(mode.labelRes),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = if (selected) {
                                     MaterialTheme.colorScheme.onPrimaryContainer
@@ -180,16 +245,16 @@ fun SettingsSheet(
                     ) {
                         Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
                             Text(
-                                text = "Deadline Push Alerts",
+                                text = appString(R.string.settings_push_alerts),
                                 style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
                                 text = if (hasNotificationPermission) {
-                                    "System permission granted"
+                                    appString(R.string.settings_perm_granted)
                                 } else {
-                                    "System permission needed for alerts"
+                                    appString(R.string.settings_perm_needed)
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = if (hasNotificationPermission) {
@@ -213,7 +278,7 @@ fun SettingsSheet(
 
                     Spacer(modifier = Modifier.height(14.dp))
                     Text(
-                        text = "Default Reminder Lead Time",
+                        text = appString(R.string.settings_default_lead_time),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -226,7 +291,7 @@ fun SettingsSheet(
                             FilterChip(
                                 selected = preferences.defaultReminderMinutes == lead.minutes,
                                 onClick = { onSelectDefaultReminder(lead.minutes) },
-                                label = { Text(lead.label) }
+                                label = { Text(appString(lead.labelRes)) }
                             )
                         }
                     }
@@ -253,8 +318,11 @@ fun SettingsSheet(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            if (hasNotificationPermission) "Send Test Push Notification"
-                            else "Grant Notification Permission"
+                            if (hasNotificationPermission) {
+                                appString(R.string.settings_send_test)
+                            } else {
+                                appString(R.string.settings_grant_perm)
+                            }
                         )
                     }
                 }
@@ -281,7 +349,11 @@ fun SettingsSheet(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Clear $completedCount Completed Task${if (completedCount == 1) "" else "s"}",
+                        text = if (completedCount == 1) {
+                            appString(R.string.settings_clear_completed_one)
+                        } else {
+                            appString(R.string.settings_clear_completed_many, completedCount)
+                        },
                         color = MaterialTheme.colorScheme.error
                     )
                 }

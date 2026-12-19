@@ -68,7 +68,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -80,6 +79,8 @@ import com.example.data.TaskFilter
 import com.example.data.ThemeMode
 import com.example.notifications.NotificationHelper
 import com.example.ui.DaymarkViewModel
+import com.example.ui.LocalLocalizedResources
+import com.example.ui.appString
 import com.example.ui.components.SettingsSheet
 import com.example.ui.components.SummaryHeroCard
 import com.example.ui.components.TaskCard
@@ -95,8 +96,10 @@ fun DaymarkScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val localizedResources = LocalLocalizedResources.current ?: context.resources
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
+    val selectedLanguage = uiState.preferences.selectedLanguage
 
     var hasNotificationPermission by remember {
         mutableStateOf(NotificationHelper.hasNotificationPermission(context))
@@ -112,11 +115,13 @@ fun DaymarkScreen(
         hasNotificationPermission = granted || NotificationHelper.hasNotificationPermission(context)
         scope.launch {
             snackbarHostState.showSnackbar(
-                if (hasNotificationPermission) {
-                    "Deadline push notifications enabled"
-                } else {
-                    "Notifications denied — enable them in Android Settings anytime"
-                }
+                localizedResources.getString(
+                    if (hasNotificationPermission) {
+                        R.string.snackbar_notif_enabled
+                    } else {
+                        R.string.snackbar_notif_denied
+                    }
+                )
             )
         }
     }
@@ -167,7 +172,7 @@ fun DaymarkScreen(
                         )
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
-                            text = stringResource(R.string.app_name),
+                            text = appString(R.string.app_name),
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onBackground
@@ -185,7 +190,7 @@ fun DaymarkScreen(
                             } else {
                                 Icons.Rounded.Search
                             },
-                            contentDescription = stringResource(R.string.cd_search_tasks),
+                            contentDescription = appString(R.string.cd_search_tasks),
                             modifier = Modifier.size(22.dp)
                         )
                     }
@@ -199,7 +204,7 @@ fun DaymarkScreen(
                             } else {
                                 Icons.Rounded.DarkMode
                             },
-                            contentDescription = stringResource(R.string.cd_toggle_theme),
+                            contentDescription = appString(R.string.cd_toggle_theme),
                             modifier = Modifier.size(22.dp)
                         )
                     }
@@ -209,7 +214,7 @@ fun DaymarkScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Tune,
-                            contentDescription = stringResource(R.string.cd_open_settings),
+                            contentDescription = appString(R.string.cd_open_settings),
                             modifier = Modifier.size(22.dp)
                         )
                     }
@@ -225,10 +230,15 @@ fun DaymarkScreen(
                 icon = {
                     Icon(
                         imageVector = Icons.Rounded.Add,
-                        contentDescription = stringResource(R.string.cd_add_task)
+                        contentDescription = appString(R.string.cd_add_task)
                     )
                 },
-                text = { Text("New Task", style = MaterialTheme.typography.labelLarge) },
+                text = {
+                    Text(
+                        text = appString(R.string.fab_new_task),
+                        style = MaterialTheme.typography.labelLarge
+                    )
+                },
                 modifier = Modifier.testTag("add_task_fab")
             )
         }
@@ -256,7 +266,7 @@ fun DaymarkScreen(
                         OutlinedTextField(
                             value = uiState.searchQuery,
                             onValueChange = { viewModel.updateSearchQuery(it) },
-                            placeholder = { Text("Search tasks, notes, or categories") },
+                            placeholder = { Text(appString(R.string.search_placeholder)) },
                             singleLine = true,
                             leadingIcon = {
                                 Icon(
@@ -270,7 +280,7 @@ fun DaymarkScreen(
                                     IconButton(onClick = { viewModel.updateSearchQuery("") }) {
                                         Icon(
                                             imageVector = Icons.Rounded.Close,
-                                            contentDescription = stringResource(R.string.cd_clear_search),
+                                            contentDescription = appString(R.string.cd_clear_search),
                                             modifier = Modifier.size(18.dp)
                                         )
                                     }
@@ -292,6 +302,7 @@ fun DaymarkScreen(
                         overdueCount = uiState.overdueCount,
                         dueTodayCount = uiState.dueTodayCount,
                         progress = uiState.completionProgress,
+                        language = selectedLanguage,
                         hasNotificationPermission = hasNotificationPermission,
                         notificationsEnabled = uiState.preferences.notificationsEnabled,
                         onRequestNotificationPermission = requestNotificationPermission
@@ -310,7 +321,7 @@ fun DaymarkScreen(
                                 onClick = { viewModel.selectFilter(filter) },
                                 label = {
                                     Text(
-                                        text = filter.label,
+                                        text = appString(filter.labelRes),
                                         style = MaterialTheme.typography.labelLarge
                                     )
                                 },
@@ -347,6 +358,7 @@ fun DaymarkScreen(
                     ) { task ->
                         TaskCard(
                             task = task,
+                            language = selectedLanguage,
                             isHighlighted = uiState.highlightedTaskId == task.id,
                             onToggleCompleted = { viewModel.toggleCompleted(task) },
                             onClick = { viewModel.openEditTaskEditor(task) },
@@ -355,8 +367,8 @@ fun DaymarkScreen(
                                 scope.launch {
                                     snackbarHostState.currentSnackbarData?.dismiss()
                                     val result = snackbarHostState.showSnackbar(
-                                        message = "Deleted \"${task.title}\"",
-                                        actionLabel = "Undo",
+                                        message = localizedResources.getString(R.string.snackbar_deleted, task.title),
+                                        actionLabel = localizedResources.getString(R.string.snackbar_undo),
                                         duration = SnackbarDuration.Short
                                     )
                                     if (result == SnackbarResult.ActionPerformed) {
@@ -375,6 +387,7 @@ fun DaymarkScreen(
     if (uiState.isEditorOpen) {
         TaskEditorSheet(
             editingTask = uiState.editingTask,
+            language = selectedLanguage,
             defaultReminderMinutes = uiState.preferences.defaultReminderMinutes,
             hasNotificationPermission = hasNotificationPermission,
             onRequestNotificationPermission = requestNotificationPermission,
@@ -399,13 +412,17 @@ fun DaymarkScreen(
             completedCount = uiState.completedCount,
             hasNotificationPermission = hasNotificationPermission,
             onSelectThemeMode = { viewModel.setThemeMode(it) },
+            onSelectLanguage = {
+                viewModel.setLanguage(it)
+                NotificationHelper.ensureChannel(context, it)
+            },
             onToggleNotifications = { viewModel.setNotificationsEnabled(it) },
             onSelectDefaultReminder = { viewModel.setDefaultReminderMinutes(it) },
             onRequestPermission = requestNotificationPermission,
             onSendTestNotification = {
-                NotificationHelper.showSampleTestNotification(context)
+                NotificationHelper.showSampleTestNotification(context, selectedLanguage)
                 scope.launch {
-                    snackbarHostState.showSnackbar("Test push notification sent")
+                    snackbarHostState.showSnackbar(localizedResources.getString(R.string.snackbar_test_sent))
                 }
             },
             onClearCompleted = { viewModel.clearCompleted() },
@@ -442,7 +459,7 @@ private fun EmptyTasksCard(
         ) {
             Image(
                 painter = painterResource(id = R.drawable.img_empty_tasks_1797443786905),
-                contentDescription = stringResource(R.string.cd_empty_tasks),
+                contentDescription = appString(R.string.cd_empty_tasks),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxWidth(0.72f)
@@ -452,9 +469,9 @@ private fun EmptyTasksCard(
             Spacer(modifier = Modifier.height(18.dp))
             Text(
                 text = when {
-                    searchQuery.isNotBlank() -> "No matching tasks"
-                    hasAnyTasks -> "Nothing in ${selectedFilter.label}"
-                    else -> "Your day is wide open"
+                    searchQuery.isNotBlank() -> appString(R.string.empty_no_match_title)
+                    hasAnyTasks -> appString(R.string.empty_filter_title, appString(selectedFilter.labelRes))
+                    else -> appString(R.string.empty_open_day_title)
                 },
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -463,9 +480,9 @@ private fun EmptyTasksCard(
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = when {
-                    searchQuery.isNotBlank() -> "Try another search keyword or clear filters."
-                    hasAnyTasks -> "Switch back to All tasks or add something new."
-                    else -> "Add a daily task and set a deadline to receive timely push alerts."
+                    searchQuery.isNotBlank() -> appString(R.string.empty_no_match_desc)
+                    hasAnyTasks -> appString(R.string.empty_filter_desc)
+                    else -> appString(R.string.empty_open_day_desc)
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -480,7 +497,11 @@ private fun EmptyTasksCard(
                     .testTag("empty_state_cta")
             ) {
                 Text(
-                    text = if (hasAnyTasks) "Show All Tasks" else "Add First Task",
+                    text = if (hasAnyTasks) {
+                        appString(R.string.empty_show_all)
+                    } else {
+                        appString(R.string.empty_add_first)
+                    },
                     style = MaterialTheme.typography.labelLarge
                 )
             }

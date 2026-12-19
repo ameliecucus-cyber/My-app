@@ -1,11 +1,13 @@
 package com.example
 
+import com.example.data.AppLanguage
 import com.example.data.ReminderLeadTime
 import com.example.data.TaskEntity
 import com.example.ui.components.DeadlineFormatter
 import com.example.ui.components.DeadlineUrgency
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class DeadlineFormatterTest {
@@ -54,5 +56,39 @@ class DeadlineFormatterTest {
         )
         assertEquals(DeadlineUrgency.OVERDUE, overdue?.urgency)
         assertEquals(DeadlineUrgency.SOON, soon?.urgency)
+    }
+
+    @Test
+    fun `deadline formatter outputs french and english labels`() {
+        val now = 2_000_000_000L
+        val overdueFr = DeadlineFormatter.formatDeadline(
+            dueAtMillis = now - 30 * 60_000L,
+            isCompleted = false,
+            nowMillis = now,
+            language = AppLanguage.FRENCH
+        )
+        val overdueEn = DeadlineFormatter.formatDeadline(
+            dueAtMillis = now - 30 * 60_000L,
+            isCompleted = false,
+            nowMillis = now,
+            language = AppLanguage.ENGLISH
+        )
+        val soonFr = DeadlineFormatter.formatDeadline(
+            dueAtMillis = now + 45 * 60_000L,
+            isCompleted = false,
+            nowMillis = now,
+            language = AppLanguage.FRENCH
+        )
+        assertTrue(overdueFr?.text?.startsWith("En retard") == true)
+        assertTrue(overdueEn?.text?.startsWith("Overdue") == true)
+        assertTrue(soonFr?.text?.startsWith("Dans ") == true)
+    }
+
+    @Test
+    fun `app language parses tags safely`() {
+        assertEquals(AppLanguage.ENGLISH, AppLanguage.fromTag("en"))
+        assertEquals(AppLanguage.FRENCH, AppLanguage.fromTag("fr"))
+        assertNull(AppLanguage.fromTag("es"))
+        assertNull(AppLanguage.fromTag(null))
     }
 }

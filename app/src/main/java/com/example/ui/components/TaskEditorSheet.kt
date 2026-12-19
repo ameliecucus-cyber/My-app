@@ -49,13 +49,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.data.AppLanguage
 import com.example.data.ReminderLeadTime
 import com.example.data.TaskCategory
 import com.example.data.TaskEntity
 import com.example.data.TaskPriority
+import com.example.ui.appString
 import java.util.Calendar
 import java.util.TimeZone
 
@@ -63,6 +64,7 @@ import java.util.TimeZone
 @Composable
 fun TaskEditorSheet(
     editingTask: TaskEntity?,
+    language: AppLanguage?,
     defaultReminderMinutes: Int,
     hasNotificationPermission: Boolean,
     onRequestNotificationPermission: () -> Unit,
@@ -115,14 +117,18 @@ fun TaskEditorSheet(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = if (editingTask == null) "New Task" else "Edit Task",
+                    text = if (editingTask == null) {
+                        appString(R.string.editor_new_task)
+                    } else {
+                        appString(R.string.editor_edit_task)
+                    },
                     style = MaterialTheme.typography.headlineSmall,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 IconButton(onClick = onDismiss) {
                     Icon(
                         imageVector = Icons.Rounded.Close,
-                        contentDescription = stringResource(R.string.cd_close),
+                        contentDescription = appString(R.string.cd_close),
                         modifier = Modifier.size(22.dp)
                     )
                 }
@@ -133,8 +139,8 @@ fun TaskEditorSheet(
             OutlinedTextField(
                 value = title,
                 onValueChange = { title = it },
-                label = { Text("Task title") },
-                placeholder = { Text("e.g., Send quarterly design review") },
+                label = { Text(appString(R.string.editor_title_label)) },
+                placeholder = { Text(appString(R.string.editor_title_placeholder)) },
                 singleLine = true,
                 shape = RoundedCornerShape(14.dp),
                 modifier = Modifier
@@ -147,8 +153,8 @@ fun TaskEditorSheet(
             OutlinedTextField(
                 value = notes,
                 onValueChange = { notes = it },
-                label = { Text("Notes (optional)") },
-                placeholder = { Text("Add context, links, or checklist details") },
+                label = { Text(appString(R.string.editor_notes_label)) },
+                placeholder = { Text(appString(R.string.editor_notes_placeholder)) },
                 minLines = 2,
                 maxLines = 4,
                 shape = RoundedCornerShape(14.dp),
@@ -159,9 +165,8 @@ fun TaskEditorSheet(
 
             Spacer(modifier = Modifier.height(18.dp))
 
-            // Deadline section
             Text(
-                text = "Deadline",
+                text = appString(R.string.editor_deadline),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurface
             )
@@ -192,13 +197,13 @@ fun TaskEditorSheet(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = DeadlineFormatter.formatDateTimeFull(dueAtMillis!!),
+                                text = DeadlineFormatter.formatDateTimeFull(dueAtMillis!!, language),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer
                             )
                         }
                         TextButton(onClick = { dueAtMillis = null }) {
-                            Text("Clear")
+                            Text(appString(R.string.editor_clear))
                         }
                     }
                 }
@@ -213,21 +218,21 @@ fun TaskEditorSheet(
                     onClick = {
                         dueAtMillis = System.currentTimeMillis() + 60 * 60_000L
                     },
-                    label = { Text("In 1 hour") }
+                    label = { Text(appString(R.string.editor_in_1h)) }
                 )
                 FilterChip(
                     selected = false,
                     onClick = {
                         dueAtMillis = todayAtHourMillis(18, 0)
                     },
-                    label = { Text("Today 6 PM") }
+                    label = { Text(appString(R.string.editor_today_6pm)) }
                 )
                 FilterChip(
                     selected = false,
                     onClick = {
                         dueAtMillis = tomorrowAtHourMillis(9, 0)
                     },
-                    label = { Text("Tomorrow 9 AM") }
+                    label = { Text(appString(R.string.editor_tomorrow_9am)) }
                 )
                 FilterChip(
                     selected = dueAtMillis != null,
@@ -239,7 +244,7 @@ fun TaskEditorSheet(
                             modifier = Modifier.size(16.dp)
                         )
                     },
-                    label = { Text("Pick Date & Time") }
+                    label = { Text(appString(R.string.editor_pick_date_time)) }
                 )
             }
 
@@ -254,7 +259,7 @@ fun TaskEditorSheet(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "Push Notification Alert",
+                        text = appString(R.string.editor_push_alert),
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -273,7 +278,7 @@ fun TaskEditorSheet(
                                     onRequestNotificationPermission()
                                 }
                             },
-                            label = { Text(lead.label) }
+                            label = { Text(appString(lead.labelRes)) }
                         )
                     }
                 }
@@ -281,7 +286,7 @@ fun TaskEditorSheet(
 
             Spacer(modifier = Modifier.height(18.dp))
             Text(
-                text = "Priority",
+                text = appString(R.string.editor_priority),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurface
             )
@@ -314,7 +319,7 @@ fun TaskEditorSheet(
                             horizontalArrangement = Arrangement.Center
                         ) {
                             Text(
-                                text = item.label,
+                                text = appString(item.labelRes),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = if (selected) {
                                     MaterialTheme.colorScheme.onPrimaryContainer
@@ -329,7 +334,7 @@ fun TaskEditorSheet(
 
             Spacer(modifier = Modifier.height(18.dp))
             Text(
-                text = "Category",
+                text = appString(R.string.editor_category),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurface
             )
@@ -342,7 +347,7 @@ fun TaskEditorSheet(
                     FilterChip(
                         selected = category == item,
                         onClick = { category = item },
-                        label = { Text(item.label) }
+                        label = { Text(appString(item.labelRes)) }
                     )
                 }
             }
@@ -372,7 +377,11 @@ fun TaskEditorSheet(
                     .testTag("save_task_button")
             ) {
                 Text(
-                    text = if (editingTask == null) "Save Task" else "Update Task",
+                    text = if (editingTask == null) {
+                        appString(R.string.editor_save)
+                    } else {
+                        appString(R.string.editor_update)
+                    },
                     style = MaterialTheme.typography.labelLarge
                 )
             }
@@ -394,12 +403,12 @@ fun TaskEditorSheet(
                         showTimePicker = true
                     }
                 ) {
-                    Text("Next")
+                    Text(appString(R.string.editor_next))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDatePicker = false }) {
-                    Text("Cancel")
+                    Text(appString(R.string.editor_cancel))
                 }
             }
         ) {
@@ -416,11 +425,11 @@ fun TaskEditorSheet(
         val timePickerState = rememberTimePickerState(
             initialHour = currentCal.get(Calendar.HOUR_OF_DAY),
             initialMinute = currentCal.get(Calendar.MINUTE),
-            is24Hour = false
+            is24Hour = language == AppLanguage.FRENCH
         )
         AlertDialog(
             onDismissRequest = { showTimePicker = false },
-            title = { Text("Select deadline time") },
+            title = { Text(appString(R.string.editor_select_time)) },
             text = { TimePicker(state = timePickerState) },
             confirmButton = {
                 TextButton(
@@ -435,12 +444,12 @@ fun TaskEditorSheet(
                         showTimePicker = false
                     }
                 ) {
-                    Text("Set Deadline")
+                    Text(appString(R.string.editor_set_deadline))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showTimePicker = false }) {
-                    Text("Cancel")
+                    Text(appString(R.string.editor_cancel))
                 }
             }
         )

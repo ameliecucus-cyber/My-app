@@ -1,0 +1,124 @@
+<resources>
+    <string name="app_name">Daymark</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Échéances des tâches</string>
+    <string name="notification_channel_desc">Alertes pour les échéances de tâches quotidiennes à venir et dues</string>
+    <string name="action_mark_done">Terminer</string>
+    <string name="action_snooze_15m">Répéter 15 min</string>
+    <string name="notif_upcoming_prefix">Échéance à venir</string>
+    <string name="notif_due_now_prefix">Tâche à rendre maintenant</string>
+    <string name="notif_body_format">%1$s · Priorité %2$s · Pour %3$s</string>
+    <string name="notif_due_now_word">Maintenant</string>
+    <string name="notif_test_title">Rappels Daymark prêts</string>
+    <string name="notif_test_body">Les notifications push pour vos prochaines échéances sont actives.</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_toggle_theme">Changer le thème d\'apparence</string>
+    <string name="cd_open_settings">Ouvrir les paramètres</string>
+    <string name="cd_add_task">Ajouter une tâche</string>
+    <string name="cd_search_tasks">Rechercher des tâches</string>
+    <string name="cd_clear_search">Effacer la recherche</string>
+    <string name="cd_close">Fermer</string>
+    <string name="cd_delete_task">Supprimer la tâche</string>
+    <string name="cd_complete_task">Marquer la tâche comme terminée</string>
+    <string name="cd_empty_tasks">Illustration aucune tâche</string>
+
+    <!-- Enums -->
+    <string name="priority_high">Haute</string>
+    <string name="priority_medium">Moyenne</string>
+    <string name="priority_low">Basse</string>
+    <string name="category_work">Travail</string>
+    <string name="category_personal">Personnel</string>
+    <string name="category_health">Santé</string>
+    <string name="category_errands">Courses</string>
+    <string name="category_other">Général</string>
+    <string name="reminder_off">Désactivé</string>
+    <string name="reminder_at_deadline">À l\'échéance</string>
+    <string name="reminder_15m">15 min avant</string>
+    <string name="reminder_30m">30 min avant</string>
+    <string name="reminder_1h">1 heure avant</string>
+    <string name="theme_system">Système</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="filter_all">Toutes</string>
+    <string name="filter_today">Aujourd\'hui</string>
+    <string name="filter_upcoming">À venir</string>
+    <string name="filter_priority">Priorité haute</string>
+    <string name="filter_completed">Terminées</string>
+
+    <!-- Language Selection (Start Screen & Settings) -->
+    <string name="lang_screen_title">Choisissez votre langue</string>
+    <string name="lang_screen_subtitle">Vous pouvez la modifier à tout moment dans les paramètres.</string>
+    <string name="lang_english_sub">Continue in English</string>
+    <string name="lang_french_sub">Continuer en français</string>
+    <string name="lang_continue_button">Continuer</string>
+    <string name="settings_language">Langue</string>
+
+    <!-- Main Screen -->
+    <string name="fab_new_task">Nouvelle tâche</string>
+    <string name="search_placeholder">Rechercher tâches, notes ou catégories</string>
+    <string name="snackbar_notif_enabled">Notifications d\'échéance activées</string>
+    <string name="snackbar_notif_denied">Notifications refusées — activez-les dans les réglages Android</string>
+    <string name="snackbar_deleted">« %1$s » supprimée</string>
+    <string name="snackbar_undo">Annuler</string>
+    <string name="snackbar_test_sent">Notification push de test envoyée</string>
+
+    <!-- Summary Hero Card -->
+    <string name="hero_plan_your_day">Planifiez votre journée</string>
+    <string name="hero_all_caught_up">Tout est à jour</string>
+    <string name="hero_overdue_count">%1$d en retard</string>
+    <string name="hero_due_today_count">%1$d aujourd\'hui</string>
+    <string name="hero_active_count">%1$d tâches actives</string>
+    <string name="hero_pill_open">%1$d à faire</string>
+    <string name="hero_pill_done">%1$d faites</string>
+    <string name="hero_pill_late">%1$d en retard</string>
+    <string name="hero_alerts_paused_title">Les alertes sont en pause</string>
+    <string name="hero_alerts_paused_desc">Autorisez les notifications pour recevoir vos rappels à temps.</string>
+    <string name="hero_alerts_allow">Autoriser</string>
+
+    <!-- Empty State -->
+    <string name="empty_no_match_title">Aucune tâche trouvée</string>
+    <string name="empty_filter_title">Rien dans %1$s</string>
+    <string name="empty_open_day_title">Votre journée est libre</string>
+    <string name="empty_no_match_desc">Essayez un autre mot-clé ou effacez les filtres.</string>
+    <string name="empty_filter_desc">Revenez à toutes les tâches ou ajoutez-en une nouvelle.</string>
+    <string name="empty_open_day_desc">Ajoutez une tâche et fixez une échéance pour recevoir des alertes push.</string>
+    <string name="empty_show_all">Voir toutes les tâches</string>
+    <string name="empty_add_first">Ajouter une tâche</string>
+
+    <!-- Task Editor Sheet -->
+    <string name="editor_new_task">Nouvelle tâche</string>
+    <string name="editor_edit_task">Modifier la tâche</string>
+    <string name="editor_title_label">Titre de la tâche</string>
+    <string name="editor_title_placeholder">ex. : Envoyer le bilan trimestriel</string>
+    <string name="editor_notes_label">Notes (facultatif)</string>
+    <string name="editor_notes_placeholder">Ajoutez du contexte, des liens ou des détails</string>
+    <string name="editor_deadline">Échéance</string>
+    <string name="editor_clear">Effacer</string>
+    <string name="editor_in_1h">Dans 1 heure</string>
+    <string name="editor_today_6pm">Aujourd\'hui 18h</string>
+    <string name="editor_tomorrow_9am">Demain 9h</string>
+    <string name="editor_pick_date_time">Choisir date et heure</string>
+    <string name="editor_push_alert">Alerte de notification push</string>
+    <string name="editor_priority">Priorité</string>
+    <string name="editor_category">Catégorie</string>
+    <string name="editor_save">Enregistrer</string>
+    <string name="editor_update">Mettre à jour</string>
+    <string name="editor_next">Suivant</string>
+    <string name="editor_cancel">Annuler</string>
+    <string name="editor_select_time">Choisir l\'heure d\'échéance</string>
+    <string name="editor_set_deadline">Valider l\'échéance</string>
+
+    <!-- Settings Sheet -->
+    <string name="settings_title">Apparence et alertes</string>
+    <string name="settings_theme">Thème</string>
+    <string name="settings_push_alerts">Alertes d\'échéance push</string>
+    <string name="settings_perm_granted">Autorisation système accordée</string>
+    <string name="settings_perm_needed">Autorisation système requise pour les alertes</string>
+    <string name="settings_default_lead_time">Délai de rappel par défaut</string>
+    <string name="settings_send_test">Envoyer une notification de test</string>
+    <string name="settings_grant_perm">Autoriser les notifications</string>
+    <string name="settings_clear_completed_one">Supprimer 1 tâche terminée</string>
+    <string name="settings_clear_completed_many">Supprimer %1$d tâches terminées</string>
+</resources>

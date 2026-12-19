@@ -5,7 +5,14 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.Crossfade
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -18,6 +25,7 @@ import com.example.notifications.DeadlineScheduler
 import com.example.notifications.NotificationHelper
 import com.example.ui.DaymarkViewModel
 import com.example.ui.screens.DaymarkScreen
+import com.example.ui.screens.LanguageSelectionScreen
 import com.example.ui.theme.DaymarkTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -47,13 +55,43 @@ class MainActivity : ComponentActivity() {
 
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             val highlightId by pendingTaskId.collectAsStateWithLifecycle()
-            if (highlightId != null) {
-                viewModel.highlightTask(highlightId!!)
-                pendingTaskId.value = null
+            LaunchedEffect(highlightId) {
+                if (highlightId != null) {
+                    viewModel.highlightTask(highlightId!!)
+                    pendingTaskId.value = null
+                }
             }
 
-            DaymarkTheme(themeMode = uiState.preferences.themeMode) {
-                DaymarkScreen(viewModel = viewModel)
+            DaymarkTheme(
+                themeMode = uiState.preferences.themeMode,
+                language = uiState.preferences.selectedLanguage
+            ) {
+                when {
+                    !uiState.isLoaded -> {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(MaterialTheme.colorScheme.background)
+                        )
+                    }
+
+                    else -> {
+                        Crossfade(
+                            targetState = uiState.preferences.selectedLanguage == null,
+                            label = "start_flow"
+                        ) { needsLanguageChoice ->
+                            if (needsLanguageChoice) {
+                                LanguageSelectionScreen(
+                                    themeMode = uiState.preferences.themeMode,
+                                    onToggleTheme = { viewModel.cycleThemeMode(it) },
+                                    onLanguageSelected = { viewModel.setLanguage(it) }
+                                )
+                            } else {
+                                DaymarkScreen(viewModel = viewModel)
+                            }
+                        }
+                    }
+                }
             }
         }
     }

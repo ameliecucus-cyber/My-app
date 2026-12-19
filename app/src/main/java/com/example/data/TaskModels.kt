@@ -1,25 +1,38 @@
 package com.example.data
 
-enum class TaskPriority(val label: String, val sortRank: Int) {
-    HIGH("High", 0),
-    MEDIUM("Medium", 1),
-    LOW("Low", 2)
+import androidx.annotation.StringRes
+import com.example.R
+
+enum class AppLanguage(val tag: String, val nativeName: String) {
+    ENGLISH("en", "English"),
+    FRENCH("fr", "Français");
+
+    companion object {
+        fun fromTag(tag: String?): AppLanguage? =
+            entries.firstOrNull { it.tag.equals(tag, ignoreCase = true) }
+    }
 }
 
-enum class TaskCategory(val label: String) {
-    WORK("Work"),
-    PERSONAL("Personal"),
-    HEALTH("Health"),
-    ERRANDS("Errands"),
-    OTHER("General")
+enum class TaskPriority(val label: String, @StringRes val labelRes: Int, val sortRank: Int) {
+    HIGH("High", R.string.priority_high, 0),
+    MEDIUM("Medium", R.string.priority_medium, 1),
+    LOW("Low", R.string.priority_low, 2)
 }
 
-enum class ReminderLeadTime(val minutes: Int, val label: String) {
-    NONE(-1, "Off"),
-    AT_DEADLINE(0, "At deadline"),
-    FIFTEEN_MIN(15, "15 min early"),
-    THIRTY_MIN(30, "30 min early"),
-    ONE_HOUR(60, "1 hour early");
+enum class TaskCategory(val label: String, @StringRes val labelRes: Int) {
+    WORK("Work", R.string.category_work),
+    PERSONAL("Personal", R.string.category_personal),
+    HEALTH("Health", R.string.category_health),
+    ERRANDS("Errands", R.string.category_errands),
+    OTHER("General", R.string.category_other)
+}
+
+enum class ReminderLeadTime(val minutes: Int, val label: String, @StringRes val labelRes: Int) {
+    NONE(-1, "Off", R.string.reminder_off),
+    AT_DEADLINE(0, "At deadline", R.string.reminder_at_deadline),
+    FIFTEEN_MIN(15, "15 min early", R.string.reminder_15m),
+    THIRTY_MIN(30, "30 min early", R.string.reminder_30m),
+    ONE_HOUR(60, "1 hour early", R.string.reminder_1h);
 
     companion object {
         fun fromMinutes(minutes: Int): ReminderLeadTime =
@@ -27,10 +40,10 @@ enum class ReminderLeadTime(val minutes: Int, val label: String) {
     }
 }
 
-enum class ThemeMode(val label: String) {
-    SYSTEM("System"),
-    LIGHT("Light"),
-    DARK("Dark");
+enum class ThemeMode(val label: String, @StringRes val labelRes: Int) {
+    SYSTEM("System", R.string.theme_system),
+    LIGHT("Light", R.string.theme_light),
+    DARK("Dark", R.string.theme_dark);
 
     companion object {
         fun fromName(name: String?): ThemeMode =
@@ -38,10 +51,10 @@ enum class ThemeMode(val label: String) {
     }
 }
 
-enum class TaskFilter(val label: String) {
-    ALL("All"),
-    TODAY("Today"),
-    UPCOMING("Upcoming"),
-    PRIORITY("High Priority"),
-    COMPLETED("Done")
+enum class TaskFilter(val label: String, @StringRes val labelRes: Int) {
+    ALL("All", R.string.filter_all),
+    TODAY("Today", R.string.filter_today),
+    UPCOMING("Upcoming", R.string.filter_upcoming),
+    PRIORITY("High Priority", R.string.filter_priority),
+    COMPLETED("Done", R.string.filter_completed)
 }

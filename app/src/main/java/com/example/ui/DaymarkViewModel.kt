@@ -2,6 +2,7 @@ package com.example.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.data.AppLanguage
 import com.example.data.TaskCategory
 import com.example.data.TaskEntity
 import com.example.data.TaskFilter
@@ -268,6 +269,12 @@ class DaymarkViewModel(
     fun setDefaultReminderMinutes(minutes: Int) {
         viewModelScope.launch {
             preferencesRepository.setDefaultReminderMinutes(minutes)
+        }
+    }
+
+    fun setLanguage(language: AppLanguage) {
+        viewModelScope.launch {
+            preferencesRepository.setLanguage(language)
         }
     }
 

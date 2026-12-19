@@ -40,6 +40,9 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.R
+import com.example.data.AppLanguage
+import com.example.ui.appString
 import com.example.ui.theme.MonoBadgeTextStyle
 
 @Composable
@@ -49,6 +52,7 @@ fun SummaryHeroCard(
     overdueCount: Int,
     dueTodayCount: Int,
     progress: Float,
+    language: AppLanguage?,
     hasNotificationPermission: Boolean,
     notificationsEnabled: Boolean,
     onRequestNotificationPermission: () -> Unit,
@@ -95,18 +99,18 @@ fun SummaryHeroCard(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = DeadlineFormatter.formatHeaderDate().uppercase(),
+                            text = DeadlineFormatter.formatHeaderDate(language = language).uppercase(),
                             style = MonoBadgeTextStyle,
                             color = MaterialTheme.colorScheme.primary
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
                             text = when {
-                                totalCount == 0 -> "Plan your day"
-                                activeCount == 0 -> "All caught up"
-                                overdueCount > 0 -> "$overdueCount overdue"
-                                dueTodayCount > 0 -> "$dueTodayCount due today"
-                                else -> "$activeCount active tasks"
+                                totalCount == 0 -> appString(R.string.hero_plan_your_day)
+                                activeCount == 0 -> appString(R.string.hero_all_caught_up)
+                                overdueCount > 0 -> appString(R.string.hero_overdue_count, overdueCount)
+                                dueTodayCount > 0 -> appString(R.string.hero_due_today_count, dueTodayCount)
+                                else -> appString(R.string.hero_active_count, activeCount)
                             },
                             style = MaterialTheme.typography.headlineMedium,
                             color = MaterialTheme.colorScheme.onSurface
@@ -117,18 +121,18 @@ fun SummaryHeroCard(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             StatPill(
-                                label = "$activeCount open",
+                                label = appString(R.string.hero_pill_open, activeCount),
                                 containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f),
                                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer
                             )
                             StatPill(
-                                label = "$completedCount done",
+                                label = appString(R.string.hero_pill_done, completedCount),
                                 containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.75f),
                                 contentColor = MaterialTheme.colorScheme.onSecondaryContainer
                             )
                             if (overdueCount > 0) {
                                 StatPill(
-                                    label = "$overdueCount late",
+                                    label = appString(R.string.hero_pill_late, overdueCount),
                                     containerColor = MaterialTheme.colorScheme.errorContainer,
                                     contentColor = MaterialTheme.colorScheme.onErrorContainer
                                 )
@@ -218,12 +222,12 @@ fun SummaryHeroCard(
                         Spacer(modifier = Modifier.width(10.dp))
                         Column {
                             Text(
-                                text = "Deadline alerts are paused",
+                                text = appString(R.string.hero_alerts_paused_title),
                                 style = MaterialTheme.typography.titleSmall,
                                 color = MaterialTheme.colorScheme.onTertiaryContainer
                             )
                             Text(
-                                text = "Allow notifications so reminders arrive on time.",
+                                text = appString(R.string.hero_alerts_paused_desc),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.85f)
                             )
@@ -242,7 +246,7 @@ fun SummaryHeroCard(
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Allow", fontWeight = FontWeight.Bold)
+                        Text(appString(R.string.hero_alerts_allow), fontWeight = FontWeight.Bold)
                     }
                 }
             }

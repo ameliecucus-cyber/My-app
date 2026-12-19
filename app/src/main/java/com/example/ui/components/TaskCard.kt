@@ -40,26 +40,32 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.data.AppLanguage
 import com.example.data.TaskEntity
 import com.example.data.TaskPriority
+import com.example.ui.appString
 import com.example.ui.theme.MonoBadgeTextStyle
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TaskCard(
     task: TaskEntity,
+    language: AppLanguage?,
     isHighlighted: Boolean,
     onToggleCompleted: () -> Unit,
     onClick: () -> Unit,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val deadline = DeadlineFormatter.formatDeadline(task.dueAtMillis, task.isCompleted)
+    val deadline = DeadlineFormatter.formatDeadline(
+        dueAtMillis = task.dueAtMillis,
+        isCompleted = task.isCompleted,
+        language = language
+    )
     val contentAlpha by animateFloatAsState(
         targetValue = if (task.isCompleted) 0.58f else 1f,
         label = "task_alpha"
@@ -119,7 +125,7 @@ fun TaskCard(
                     .minimumInteractiveComponentSize()
                     .clip(CircleShape)
                     .clickable(
-                        onClickLabel = stringResource(R.string.cd_complete_task),
+                        onClickLabel = appString(R.string.cd_complete_task),
                         onClick = onToggleCompleted
                     )
                     .padding(10.dp)
@@ -137,20 +143,11 @@ fun TaskCard(
                                 MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)
                             }
                         )
-                        .then(
-                            if (!task.isCompleted) {
-                                Modifier.background(MaterialTheme.colorScheme.surface).let {
-                                    Modifier
-                                }
-                            } else {
-                                Modifier
-                            }
-                        )
                 ) {
                     if (task.isCompleted) {
                         Icon(
                             imageVector = Icons.Rounded.Check,
-                            contentDescription = stringResource(R.string.cd_complete_task),
+                            contentDescription = appString(R.string.cd_complete_task),
                             tint = MaterialTheme.colorScheme.onSecondary,
                             modifier = Modifier.size(16.dp)
                         )
@@ -197,20 +194,18 @@ fun TaskCard(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    // Category pill
                     Surface(
                         shape = RoundedCornerShape(8.dp),
                         color = MaterialTheme.colorScheme.surfaceVariant
                     ) {
                         Text(
-                            text = task.category.label,
+                            text = appString(task.category.labelRes),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                         )
                     }
 
-                    // Deadline & reminder badge
                     if (deadline != null) {
                         val (badgeBg, badgeFg) = when (deadline.urgency) {
                             DeadlineUrgency.OVERDUE ->
@@ -256,7 +251,7 @@ fun TaskCard(
             IconButton(onClick = onDelete) {
                 Icon(
                     imageVector = Icons.Outlined.DeleteOutline,
-                    contentDescription = stringResource(R.string.cd_delete_task),
+                    contentDescription = appString(R.string.cd_delete_task),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(20.dp)
                 )

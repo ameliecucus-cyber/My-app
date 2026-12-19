@@ -16,7 +16,8 @@ private val Context.daymarkDataStore: DataStore<Preferences> by preferencesDataS
 data class UserPreferences(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val notificationsEnabled: Boolean = true,
-    val defaultReminderMinutes: Int = ReminderLeadTime.FIFTEEN_MIN.minutes
+    val defaultReminderMinutes: Int = ReminderLeadTime.FIFTEEN_MIN.minutes,
+    val selectedLanguage: AppLanguage? = null
 )
 
 class UserPreferencesRepository(private val context: Context) {
@@ -27,7 +28,8 @@ class UserPreferencesRepository(private val context: Context) {
             themeMode = ThemeMode.fromName(prefs[KEY_THEME_MODE]),
             notificationsEnabled = prefs[KEY_NOTIFICATIONS_ENABLED] ?: true,
             defaultReminderMinutes = prefs[KEY_DEFAULT_REMINDER_MINUTES]
-                ?: ReminderLeadTime.FIFTEEN_MIN.minutes
+                ?: ReminderLeadTime.FIFTEEN_MIN.minutes,
+            selectedLanguage = AppLanguage.fromTag(prefs[KEY_LANGUAGE_CODE])
         )
     }
 
@@ -49,9 +51,16 @@ class UserPreferencesRepository(private val context: Context) {
         }
     }
 
+    suspend fun setLanguage(language: AppLanguage) {
+        dataStore.edit { prefs ->
+            prefs[KEY_LANGUAGE_CODE] = language.tag
+        }
+    }
+
     private companion object {
         val KEY_THEME_MODE = stringPreferencesKey("theme_mode")
         val KEY_NOTIFICATIONS_ENABLED = booleanPreferencesKey("notifications_enabled")
         val KEY_DEFAULT_REMINDER_MINUTES = intPreferencesKey("default_reminder_minutes")
+        val KEY_LANGUAGE_CODE = stringPreferencesKey("language_code")
     }
 }

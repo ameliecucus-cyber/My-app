@@ -1,9 +1,19 @@
 <resources>
     <string name="app_name">Daymark</string>
+
+    <!-- Notifications -->
     <string name="notification_channel_name">Task Deadlines</string>
     <string name="notification_channel_desc">Alerts for upcoming and due daily task deadlines</string>
     <string name="action_mark_done">Mark Done</string>
     <string name="action_snooze_15m">Snooze 15m</string>
+    <string name="notif_upcoming_prefix">Upcoming Deadline</string>
+    <string name="notif_due_now_prefix">Task Due Now</string>
+    <string name="notif_body_format">%1$s · %2$s priority · Due %3$s</string>
+    <string name="notif_due_now_word">Now</string>
+    <string name="notif_test_title">Daymark Reminders Ready</string>
+    <string name="notif_test_body">Push alerts for your upcoming task deadlines are active.</string>
+
+    <!-- Content descriptions -->
     <string name="cd_toggle_theme">Switch appearance theme</string>
     <string name="cd_open_settings">Open settings</string>
     <string name="cd_add_task">Add new task</string>
@@ -13,4 +23,102 @@
     <string name="cd_delete_task">Delete task</string>
     <string name="cd_complete_task">Toggle task completion</string>
     <string name="cd_empty_tasks">No tasks illustration</string>
+
+    <!-- Enums -->
+    <string name="priority_high">High</string>
+    <string name="priority_medium">Medium</string>
+    <string name="priority_low">Low</string>
+    <string name="category_work">Work</string>
+    <string name="category_personal">Personal</string>
+    <string name="category_health">Health</string>
+    <string name="category_errands">Errands</string>
+    <string name="category_other">General</string>
+    <string name="reminder_off">Off</string>
+    <string name="reminder_at_deadline">At deadline</string>
+    <string name="reminder_15m">15 min early</string>
+    <string name="reminder_30m">30 min early</string>
+    <string name="reminder_1h">1 hour early</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="filter_all">All</string>
+    <string name="filter_today">Today</string>
+    <string name="filter_upcoming">Upcoming</string>
+    <string name="filter_priority">High Priority</string>
+    <string name="filter_completed">Done</string>
+
+    <!-- Language Selection (Start Screen & Settings) -->
+    <string name="lang_screen_title">Choose your language</string>
+    <string name="lang_screen_subtitle">You can change this anytime in Settings.</string>
+    <string name="lang_english_sub">Continue in English</string>
+    <string name="lang_french_sub">Continuer en français</string>
+    <string name="lang_continue_button">Continue</string>
+    <string name="settings_language">Language</string>
+
+    <!-- Main Screen -->
+    <string name="fab_new_task">New Task</string>
+    <string name="search_placeholder">Search tasks, notes, or categories</string>
+    <string name="snackbar_notif_enabled">Deadline push notifications enabled</string>
+    <string name="snackbar_notif_denied">Notifications denied — enable them in Android Settings anytime</string>
+    <string name="snackbar_deleted">Deleted \"%1$s\"</string>
+    <string name="snackbar_undo">Undo</string>
+    <string name="snackbar_test_sent">Test push notification sent</string>
+
+    <!-- Summary Hero Card -->
+    <string name="hero_plan_your_day">Plan your day</string>
+    <string name="hero_all_caught_up">All caught up</string>
+    <string name="hero_overdue_count">%1$d overdue</string>
+    <string name="hero_due_today_count">%1$d due today</string>
+    <string name="hero_active_count">%1$d active tasks</string>
+    <string name="hero_pill_open">%1$d open</string>
+    <string name="hero_pill_done">%1$d done</string>
+    <string name="hero_pill_late">%1$d late</string>
+    <string name="hero_alerts_paused_title">Deadline alerts are paused</string>
+    <string name="hero_alerts_paused_desc">Allow notifications so reminders arrive on time.</string>
+    <string name="hero_alerts_allow">Allow</string>
+
+    <!-- Empty State -->
+    <string name="empty_no_match_title">No matching tasks</string>
+    <string name="empty_filter_title">Nothing in %1$s</string>
+    <string name="empty_open_day_title">Your day is wide open</string>
+    <string name="empty_no_match_desc">Try another search keyword or clear filters.</string>
+    <string name="empty_filter_desc">Switch back to All tasks or add something new.</string>
+    <string name="empty_open_day_desc">Add a daily task and set a deadline to receive timely push alerts.</string>
+    <string name="empty_show_all">Show All Tasks</string>
+    <string name="empty_add_first">Add First Task</string>
+
+    <!-- Task Editor Sheet -->
+    <string name="editor_new_task">New Task</string>
+    <string name="editor_edit_task">Edit Task</string>
+    <string name="editor_title_label">Task title</string>
+    <string name="editor_title_placeholder">e.g., Send quarterly design review</string>
+    <string name="editor_notes_label">Notes (optional)</string>
+    <string name="editor_notes_placeholder">Add context, links, or checklist details</string>
+    <string name="editor_deadline">Deadline</string>
+    <string name="editor_clear">Clear</string>
+    <string name="editor_in_1h">In 1 hour</string>
+    <string name="editor_today_6pm">Today 6 PM</string>
+    <string name="editor_tomorrow_9am">Tomorrow 9 AM</string>
+    <string name="editor_pick_date_time">Pick Date &amp; Time</string>
+    <string name="editor_push_alert">Push Notification Alert</string>
+    <string name="editor_priority">Priority</string>
+    <string name="editor_category">Category</string>
+    <string name="editor_save">Save Task</string>
+    <string name="editor_update">Update Task</string>
+    <string name="editor_next">Next</string>
+    <string name="editor_cancel">Cancel</string>
+    <string name="editor_select_time">Select deadline time</string>
+    <string name="editor_set_deadline">Set Deadline</string>
+
+    <!-- Settings Sheet -->
+    <string name="settings_title">Appearance &amp; Alerts</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_push_alerts">Deadline Push Alerts</string>
+    <string name="settings_perm_granted">System permission granted</string>
+    <string name="settings_perm_needed">System permission needed for alerts</string>
+    <string name="settings_default_lead_time">Default Reminder Lead Time</string>
+    <string name="settings_send_test">Send Test Push Notification</string>
+    <string name="settings_grant_perm">Grant Notification Permission</string>
+    <string name="settings_clear_completed_one">Clear 1 Completed Task</string>
+    <string name="settings_clear_completed_many">Clear %1$d Completed Tasks</string>
 </resources>

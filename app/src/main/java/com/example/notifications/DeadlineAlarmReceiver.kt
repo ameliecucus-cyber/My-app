@@ -30,7 +30,11 @@ class DeadlineAlarmReceiver : BroadcastReceiver() {
                     ACTION_DEADLINE_ALERT -> {
                         val task = dao.getTaskById(taskId)
                         if (task != null && !task.isCompleted && prefs.notificationsEnabled) {
-                            NotificationHelper.showDeadlineNotification(appContext, task)
+                            NotificationHelper.showDeadlineNotification(
+                                appContext,
+                                task,
+                                prefs.selectedLanguage
+                            )
                         }
                     }
 

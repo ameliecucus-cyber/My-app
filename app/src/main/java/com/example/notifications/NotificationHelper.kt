@@ -13,26 +13,26 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.example.MainActivity
 import com.example.R
+import com.example.data.AppLanguage
 import com.example.data.TaskEntity
-import java.text.DateFormat
-import java.util.Date
+import com.example.ui.LocaleHelper
+import com.example.ui.components.DeadlineFormatter
 
 object NotificationHelper {
     const val CHANNEL_ID = "daymark_deadlines"
     const val EXTRA_TASK_ID = "extra_task_id"
     const val TEST_NOTIFICATION_ID = 999999
 
-    fun ensureChannel(context: Context) {
+    fun ensureChannel(context: Context, language: AppLanguage? = null) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val localized = if (language != null) LocaleHelper.wrapContext(context, language) else context
             val manager = context.getSystemService(NotificationManager::class.java) ?: return
-            if (manager.getNotificationChannel(CHANNEL_ID) != null) return
-
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                context.getString(R.string.notification_channel_name),
+                localized.getString(R.string.notification_channel_name),
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
-                description = context.getString(R.string.notification_channel_desc)
+                description = localized.getString(R.string.notification_channel_desc)
                 enableVibration(true)
             }
             manager.createNotificationChannel(channel)
@@ -50,9 +50,14 @@ object NotificationHelper {
         }
     }
 
-    fun showDeadlineNotification(context: Context, task: TaskEntity) {
+    fun showDeadlineNotification(
+        context: Context,
+        task: TaskEntity,
+        language: AppLanguage? = null
+    ) {
         if (!hasNotificationPermission(context)) return
-        ensureChannel(context)
+        val localized = if (language != null) LocaleHelper.wrapContext(context, language) else context
+        ensureChannel(context, language)
 
         val openAppIntent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -88,12 +93,23 @@ object NotificationHelper {
         )
 
         val dueText = task.dueAtMillis?.let { due ->
-            DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(due))
-        } ?: "Now"
+            DeadlineFormatter.formatTimeOnly(due, language)
+        } ?: localized.getString(R.string.notif_due_now_word)
 
-        val titlePrefix = if (task.reminderMinutesBefore > 0) "Upcoming Deadline" else "Task Due Now"
+        val titlePrefix = if (task.reminderMinutesBefore > 0) {
+            localized.getString(R.string.notif_upcoming_prefix)
+        } else {
+            localized.getString(R.string.notif_due_now_prefix)
+        }
+
+        val summaryLine = localized.getString(
+            R.string.notif_body_format,
+            localized.getString(task.category.labelRes),
+            localized.getString(task.priority.labelRes),
+            dueText
+        )
         val bodyText = buildString {
-            append("${task.category.label} · ${task.priority.label} priority · Due $dueText")
+            append(summaryLine)
             if (task.notes.isNotBlank()) {
                 append("\n")
                 append(task.notes.trim())
@@ -109,8 +125,8 @@ object NotificationHelper {
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setAutoCancel(true)
             .setContentIntent(contentPendingIntent)
-            .addAction(0, context.getString(R.string.action_mark_done), markDonePendingIntent)
-            .addAction(0, context.getString(R.string.action_snooze_15m), snoozePendingIntent)
+            .addAction(0, localized.getString(R.string.action_mark_done), markDonePendingIntent)
+            .addAction(0, localized.getString(R.string.action_snooze_15m), snoozePendingIntent)
             .build()
 
         try {
@@ -120,9 +136,10 @@ object NotificationHelper {
         }
     }
 
-    fun showSampleTestNotification(context: Context) {
+    fun showSampleTestNotification(context: Context, language: AppLanguage? = null) {
         if (!hasNotificationPermission(context)) return
-        ensureChannel(context)
+        val localized = if (language != null) LocaleHelper.wrapContext(context, language) else context
+        ensureChannel(context, language)
 
         val openAppIntent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -136,8 +153,8 @@ object NotificationHelper {
 
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification_mark)
-            .setContentTitle("Daymark Reminders Ready")
-            .setContentText("Push alerts for your upcoming task deadlines are active.")
+            .setContentTitle(localized.getString(R.string.notif_test_title))
+            .setContentText(localized.getString(R.string.notif_test_body))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
             .setContentIntent(contentPendingIntent)

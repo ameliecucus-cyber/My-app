@@ -8,11 +8,18 @@ import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
+import com.example.data.AppLanguage
 import com.example.data.ThemeMode
+import com.example.ui.LocalLocalizedResources
+import com.example.ui.LocaleHelper
+import java.util.Locale
 
 private val DarkColorScheme = darkColorScheme(
     primary = DarkPrimary,
@@ -78,6 +85,7 @@ private val DaymarkShapes = Shapes(
 @Composable
 fun DaymarkTheme(
     themeMode: ThemeMode = ThemeMode.SYSTEM,
+    language: AppLanguage? = null,
     content: @Composable () -> Unit
 ) {
     val darkTheme = when (themeMode) {
@@ -98,10 +106,20 @@ fun DaymarkTheme(
         }
     }
 
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        shapes = DaymarkShapes,
-        content = content
-    )
+    val context = LocalContext.current
+    val localizedResources = remember(context, language) {
+        if (language != null) {
+            Locale.setDefault(LocaleHelper.localeFor(language))
+        }
+        LocaleHelper.resourcesFor(context, language)
+    }
+
+    CompositionLocalProvider(LocalLocalizedResources provides localizedResources) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = Typography,
+            shapes = DaymarkShapes,
+            content = content
+        )
+    }
 }
