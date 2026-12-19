@@ -40,6 +40,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.AppLanguage
@@ -358,6 +359,17 @@ fun SettingsSheet(
                     )
                 }
             }
+
+            Spacer(modifier = Modifier.height(24.dp))
+            Text(
+                text = appString(R.string.settings_created_by),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("settings_created_by")
+            )
         }
     }
 }
