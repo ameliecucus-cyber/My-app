@@ -1,5 +1,6 @@
 package com.example.data
 
+import androidx.annotation.RawRes
 import androidx.annotation.StringRes
 import com.example.R
 
@@ -17,6 +18,67 @@ enum class TaskPriority(val label: String, @StringRes val labelRes: Int, val sor
     HIGH("High", R.string.priority_high, 0),
     MEDIUM("Medium", R.string.priority_medium, 1),
     LOW("Low", R.string.priority_low, 2)
+}
+
+enum class NotificationTier(@StringRes val labelRes: Int, val channelKey: String) {
+    NORMAL(R.string.tier_normal, "normal"),
+    HIGH(R.string.tier_high, "high"),
+    URGENT(R.string.tier_urgent, "urgent")
+}
+
+fun TaskPriority.toNotificationTier(): NotificationTier = when (this) {
+    TaskPriority.LOW -> NotificationTier.NORMAL
+    TaskPriority.MEDIUM -> NotificationTier.HIGH
+    TaskPriority.HIGH -> NotificationTier.URGENT
+}
+
+enum class NotificationSoundOption(
+    val id: String,
+    @StringRes val labelRes: Int,
+    @RawRes val rawResId: Int?
+) {
+    SYSTEM_DEFAULT("system", R.string.sound_system_default, null),
+    SOFT_CHIME("soft_chime", R.string.sound_soft_chime, R.raw.sound_soft_chime),
+    CRYSTAL_BELL("crystal_bell", R.string.sound_crystal_bell, R.raw.sound_crystal_bell),
+    PULSE_PING("pulse_ping", R.string.sound_pulse_ping, R.raw.sound_pulse_ping),
+    URGENT_ALERT("urgent_alert", R.string.sound_urgent_alert, R.raw.sound_urgent_alert),
+    SILENT("silent", R.string.sound_silent, null);
+
+    companion object {
+        fun fromId(id: String?): NotificationSoundOption =
+            entries.firstOrNull { it.id == id } ?: SYSTEM_DEFAULT
+    }
+}
+
+enum class VibrationPattern(
+    val id: String,
+    @StringRes val labelRes: Int,
+    val timings: LongArray
+) {
+    STANDARD("standard", R.string.vibration_standard, longArrayOf(0, 220)),
+    GENTLE("gentle", R.string.vibration_gentle, longArrayOf(0, 90)),
+    DOUBLE("double", R.string.vibration_double, longArrayOf(0, 120, 90, 120)),
+    STRONG("strong", R.string.vibration_strong, longArrayOf(0, 280, 100, 280)),
+    OFF("off", R.string.vibration_off, LongArray(0));
+
+    companion object {
+        fun fromId(id: String?): VibrationPattern =
+            entries.firstOrNull { it.id == id } ?: STANDARD
+    }
+}
+
+data class NotificationCustomization(
+    val isUnlocked: Boolean = false,
+    val normalSound: NotificationSoundOption = NotificationSoundOption.SOFT_CHIME,
+    val highSound: NotificationSoundOption = NotificationSoundOption.CRYSTAL_BELL,
+    val urgentSound: NotificationSoundOption = NotificationSoundOption.URGENT_ALERT,
+    val vibrationPattern: VibrationPattern = VibrationPattern.STANDARD
+) {
+    fun soundFor(tier: NotificationTier): NotificationSoundOption = when (tier) {
+        NotificationTier.NORMAL -> normalSound
+        NotificationTier.HIGH -> highSound
+        NotificationTier.URGENT -> urgentSound
+    }
 }
 
 enum class TaskCategory(val label: String, @StringRes val labelRes: Int) {

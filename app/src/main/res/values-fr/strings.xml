@@ -122,4 +122,50 @@
     <string name="settings_clear_completed_one">Supprimer 1 tâche terminée</string>
     <string name="settings_clear_completed_many">Supprimer %1$d tâches terminées</string>
     <string name="settings_created_by">Créé par leureu69</string>
+
+    <!-- Personnalisation avancée des notifications (Publicité récompensée) -->
+    <string name="tier_normal">Normale</string>
+    <string name="tier_high">Haute</string>
+    <string name="tier_urgent">Urgente</string>
+    <string name="notif_custom_channel_name">Alertes Daymark %1$s</string>
+    <string name="notif_custom_channel_desc">Son : %1$s · Vibration : %2$s</string>
+    <string name="notif_tier_test_title">Aperçu priorité %1$s</string>
+    <string name="notif_tier_test_body">%1$s · Vibration : %2$s</string>
+
+    <string name="sound_system_default">Son système</string>
+    <string name="sound_soft_chime">Carillon doux</string>
+    <string name="sound_crystal_bell">Cloche cristal</string>
+    <string name="sound_pulse_ping">Bip moderne</string>
+    <string name="sound_urgent_alert">Alerte urgente</string>
+    <string name="sound_silent">Silencieux</string>
+
+    <string name="vibration_standard">Standard</string>
+    <string name="vibration_gentle">Douce</string>
+    <string name="vibration_double">Double</string>
+    <string name="vibration_strong">Forte</string>
+    <string name="vibration_off">Désactivée</string>
+
+    <string name="adv_notif_title">Sons et vibrations personnalisés</string>
+    <string name="adv_notif_badge_locked">Verrouillé</string>
+    <string name="adv_notif_badge_unlocked">Débloqué</string>
+    <string name="adv_notif_locked_desc">Regardez une courte publicité vidéo pour débloquer définitivement les réglages avancés. Les rappels de base restent gratuits.</string>
+    <string name="adv_notif_feature_sounds">Choisir et écouter des sons personnalisés</string>
+    <string name="adv_notif_feature_priorities">Sons différents pour Normale, Haute et Urgente</string>
+    <string name="adv_notif_feature_vibration">Personnaliser et tester les vibrations</string>
+    <string name="adv_notif_watch_ad_button">Regarder une pub pour débloquer</string>
+    <string name="adv_notif_loading_ad">Chargement de la vidéo…</string>
+    <string name="adv_notif_priority_hint">Sélectionnez un niveau de priorité pour régler son son :</string>
+    <string name="adv_notif_tier_mapping_normal">Tâches priorité basse</string>
+    <string name="adv_notif_tier_mapping_high">Tâches priorité moyenne</string>
+    <string name="adv_notif_tier_mapping_urgent">Tâches priorité haute</string>
+    <string name="adv_notif_sound_label">Son d\'alerte</string>
+    <string name="adv_notif_vibration_label">Modèle de vibration</string>
+    <string name="adv_notif_test_tier_button">Tester l\'alerte %1$s</string>
+    <string name="cd_preview_sound">Écouter le son %1$s</string>
+    <string name="cd_preview_vibration">Tester la vibration %1$s</string>
+
+    <string name="ad_feedback_unlocked">Personnalisation avancée des notifications débloquée définitivement !</string>
+    <string name="ad_feedback_skipped">Publicité ignorée. Regardez la vidéo en entier pour débloquer.</string>
+    <string name="ad_feedback_error">Impossible de charger la vidéo. Vérifiez votre connexion et réessayez.</string>
+    <string name="ad_feedback_not_ready">La publicité est encore en préparation. Réessayez dans un instant.</string>
 </resources>

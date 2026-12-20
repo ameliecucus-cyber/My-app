@@ -18,6 +18,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.ads.RewardedAdManager
 import com.example.data.DaymarkDatabase
 import com.example.data.TaskRepository
 import com.example.data.UserPreferencesRepository
@@ -32,11 +33,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 class MainActivity : ComponentActivity() {
 
     private val pendingTaskId = MutableStateFlow<Long?>(null)
+    private lateinit var rewardedAdManager: RewardedAdManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         NotificationHelper.ensureChannel(this)
+        rewardedAdManager = RewardedAdManager(this).apply { initialize() }
         extractTaskHighlight(intent)
 
         setContent {
@@ -59,6 +62,12 @@ class MainActivity : ComponentActivity() {
                 if (highlightId != null) {
                     viewModel.highlightTask(highlightId!!)
                     pendingTaskId.value = null
+                }
+            }
+
+            LaunchedEffect(uiState.isLoaded, uiState.preferences.advancedNotificationsUnlocked) {
+                if (uiState.isLoaded && !uiState.preferences.advancedNotificationsUnlocked) {
+                    rewardedAdManager.loadAd()
                 }
             }
 
@@ -87,13 +96,23 @@ class MainActivity : ComponentActivity() {
                                     onLanguageSelected = { viewModel.setLanguage(it) }
                                 )
                             } else {
-                                DaymarkScreen(viewModel = viewModel)
+                                DaymarkScreen(
+                                    viewModel = viewModel,
+                                    rewardedAdManager = rewardedAdManager
+                                )
                             }
                         }
                     }
                 }
             }
         }
+    }
+
+    override fun onDestroy() {
+        if (::rewardedAdManager.isInitialized) {
+            rewardedAdManager.clear()
+        }
+        super.onDestroy()
     }
 
     override fun onNewIntent(intent: Intent) {

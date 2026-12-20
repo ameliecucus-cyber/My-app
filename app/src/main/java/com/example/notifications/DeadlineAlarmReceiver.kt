@@ -33,7 +33,8 @@ class DeadlineAlarmReceiver : BroadcastReceiver() {
                             NotificationHelper.showDeadlineNotification(
                                 appContext,
                                 task,
-                                prefs.selectedLanguage
+                                prefs.selectedLanguage,
+                                prefs.toNotificationCustomization()
                             )
                         }
                     }

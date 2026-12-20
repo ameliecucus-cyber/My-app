@@ -37,16 +37,24 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.ads.RewardedAdOutcome
+import com.example.ads.RewardedAdUiState
 import com.example.data.AppLanguage
+import com.example.data.NotificationSoundOption
+import com.example.data.NotificationTier
 import com.example.data.ReminderLeadTime
 import com.example.data.ThemeMode
 import com.example.data.UserPreferences
+import com.example.data.VibrationPattern
+import com.example.notifications.NotificationSoundPlayer
 import com.example.ui.appString
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -55,16 +63,29 @@ fun SettingsSheet(
     preferences: UserPreferences,
     completedCount: Int,
     hasNotificationPermission: Boolean,
+    adState: RewardedAdUiState,
+    lastAdOutcome: RewardedAdOutcome?,
     onSelectThemeMode: (ThemeMode) -> Unit,
     onSelectLanguage: (AppLanguage) -> Unit,
     onToggleNotifications: (Boolean) -> Unit,
     onSelectDefaultReminder: (Int) -> Unit,
     onRequestPermission: () -> Unit,
     onSendTestNotification: () -> Unit,
+    onWatchAdToUnlock: () -> Unit,
+    onSelectTierSound: (NotificationTier, NotificationSoundOption) -> Unit,
+    onSelectVibration: (VibrationPattern) -> Unit,
+    onSendTierTestNotification: (NotificationTier) -> Unit,
     onClearCompleted: () -> Unit,
     onDismiss: () -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val soundPlayer = remember { NotificationSoundPlayer() }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            soundPlayer.stop()
+        }
+    }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -328,6 +349,21 @@ fun SettingsSheet(
                     }
                 }
             }
+
+            Spacer(modifier = Modifier.height(18.dp))
+
+            AdvancedNotificationCard(
+                customization = preferences.toNotificationCustomization(),
+                adState = adState,
+                lastAdOutcome = lastAdOutcome,
+                hasNotificationPermission = hasNotificationPermission,
+                soundPlayer = soundPlayer,
+                onWatchAdToUnlock = onWatchAdToUnlock,
+                onSelectTierSound = onSelectTierSound,
+                onSelectVibration = onSelectVibration,
+                onRequestPermission = onRequestPermission,
+                onSendTierTestNotification = onSendTierTestNotification
+            )
 
             if (completedCount > 0) {
                 Spacer(modifier = Modifier.height(18.dp))

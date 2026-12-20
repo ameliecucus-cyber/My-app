@@ -122,4 +122,50 @@
     <string name="settings_clear_completed_one">Clear 1 Completed Task</string>
     <string name="settings_clear_completed_many">Clear %1$d Completed Tasks</string>
     <string name="settings_created_by">Created by leureu69</string>
+
+    <!-- Advanced Notification Customization (Rewarded Ad) -->
+    <string name="tier_normal">Normal</string>
+    <string name="tier_high">High</string>
+    <string name="tier_urgent">Urgent</string>
+    <string name="notif_custom_channel_name">Daymark %1$s Alerts</string>
+    <string name="notif_custom_channel_desc">Sound: %1$s · Vibration: %2$s</string>
+    <string name="notif_tier_test_title">%1$s Priority Preview</string>
+    <string name="notif_tier_test_body">%1$s · Vibration: %2$s</string>
+
+    <string name="sound_system_default">System Default</string>
+    <string name="sound_soft_chime">Soft Chime</string>
+    <string name="sound_crystal_bell">Crystal Bell</string>
+    <string name="sound_pulse_ping">Pulse Ping</string>
+    <string name="sound_urgent_alert">Urgent Alert</string>
+    <string name="sound_silent">Silent</string>
+
+    <string name="vibration_standard">Standard</string>
+    <string name="vibration_gentle">Gentle</string>
+    <string name="vibration_double">Double</string>
+    <string name="vibration_strong">Strong</string>
+    <string name="vibration_off">Off</string>
+
+    <string name="adv_notif_title">Custom Sounds &amp; Vibrations</string>
+    <string name="adv_notif_badge_locked">Locked</string>
+    <string name="adv_notif_badge_unlocked">Unlocked</string>
+    <string name="adv_notif_locked_desc">Watch one short video ad to permanently unlock custom alert controls. Basic reminders stay free.</string>
+    <string name="adv_notif_feature_sounds">Choose and preview custom notification sounds</string>
+    <string name="adv_notif_feature_priorities">Set unique sounds for Normal, High, and Urgent tasks</string>
+    <string name="adv_notif_feature_vibration">Customize vibration patterns and preview alerts</string>
+    <string name="adv_notif_watch_ad_button">Watch an ad to unlock</string>
+    <string name="adv_notif_loading_ad">Loading video ad…</string>
+    <string name="adv_notif_priority_hint">Select a priority level to customize its alert sound:</string>
+    <string name="adv_notif_tier_mapping_normal">Low priority tasks</string>
+    <string name="adv_notif_tier_mapping_high">Medium priority tasks</string>
+    <string name="adv_notif_tier_mapping_urgent">High priority tasks</string>
+    <string name="adv_notif_sound_label">Alert sound</string>
+    <string name="adv_notif_vibration_label">Vibration pattern</string>
+    <string name="adv_notif_test_tier_button">Test %1$s Alert</string>
+    <string name="cd_preview_sound">Preview %1$s sound</string>
+    <string name="cd_preview_vibration">Preview %1$s vibration</string>
+
+    <string name="ad_feedback_unlocked">Advanced notification customization permanently unlocked!</string>
+    <string name="ad_feedback_skipped">Ad was skipped. Watch the full ad to unlock customization.</string>
+    <string name="ad_feedback_error">Could not load the video ad. Check your connection and try again.</string>
+    <string name="ad_feedback_not_ready">The video ad is still preparing. Please tap again in a moment.</string>
 </resources>

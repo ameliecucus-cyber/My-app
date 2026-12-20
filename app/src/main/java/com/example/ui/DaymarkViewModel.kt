@@ -3,6 +3,8 @@ package com.example.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.AppLanguage
+import com.example.data.NotificationSoundOption
+import com.example.data.NotificationTier
 import com.example.data.TaskCategory
 import com.example.data.TaskEntity
 import com.example.data.TaskFilter
@@ -11,6 +13,7 @@ import com.example.data.TaskRepository
 import com.example.data.ThemeMode
 import com.example.data.UserPreferences
 import com.example.data.UserPreferencesRepository
+import com.example.data.VibrationPattern
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -275,6 +278,24 @@ class DaymarkViewModel(
     fun setLanguage(language: AppLanguage) {
         viewModelScope.launch {
             preferencesRepository.setLanguage(language)
+        }
+    }
+
+    fun unlockAdvancedNotifications() {
+        viewModelScope.launch {
+            preferencesRepository.setAdvancedNotificationsUnlocked(true)
+        }
+    }
+
+    fun setTierSound(tier: NotificationTier, sound: NotificationSoundOption) {
+        viewModelScope.launch {
+            preferencesRepository.setTierSound(tier, sound)
+        }
+    }
+
+    fun setVibrationPattern(pattern: VibrationPattern) {
+        viewModelScope.launch {
+            preferencesRepository.setVibrationPattern(pattern)
         }
     }
 

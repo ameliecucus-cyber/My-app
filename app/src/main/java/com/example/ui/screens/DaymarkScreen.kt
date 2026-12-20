@@ -75,6 +75,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.R
+import com.example.ads.RewardedAdManager
+import com.example.ads.RewardedAdOutcome
 import com.example.data.TaskFilter
 import com.example.data.ThemeMode
 import com.example.notifications.NotificationHelper
@@ -92,14 +94,18 @@ import kotlinx.coroutines.launch
 @Composable
 fun DaymarkScreen(
     viewModel: DaymarkViewModel,
+    rewardedAdManager: RewardedAdManager,
     modifier: Modifier = Modifier
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val adState by rewardedAdManager.adState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val localizedResources = LocalLocalizedResources.current ?: context.resources
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
     val selectedLanguage = uiState.preferences.selectedLanguage
+
+    var lastAdOutcome by remember { mutableStateOf<RewardedAdOutcome?>(null) }
 
     var hasNotificationPermission by remember {
         mutableStateOf(NotificationHelper.hasNotificationPermission(context))
@@ -411,6 +417,8 @@ fun DaymarkScreen(
             preferences = uiState.preferences,
             completedCount = uiState.completedCount,
             hasNotificationPermission = hasNotificationPermission,
+            adState = adState,
+            lastAdOutcome = lastAdOutcome,
             onSelectThemeMode = { viewModel.setThemeMode(it) },
             onSelectLanguage = {
                 viewModel.setLanguage(it)
@@ -425,8 +433,60 @@ fun DaymarkScreen(
                     snackbarHostState.showSnackbar(localizedResources.getString(R.string.snackbar_test_sent))
                 }
             },
+            onWatchAdToUnlock = {
+                lastAdOutcome = null
+                rewardedAdManager.showAd(
+                    context = context,
+                    shouldPreloadAfter = { !uiState.preferences.advancedNotificationsUnlocked },
+                    onOutcome = { outcome ->
+                        lastAdOutcome = outcome
+                        val feedbackRes = when (outcome) {
+                            RewardedAdOutcome.REWARD_EARNED -> {
+                                viewModel.unlockAdvancedNotifications()
+                                R.string.ad_feedback_unlocked
+                            }
+                            RewardedAdOutcome.SKIPPED -> R.string.ad_feedback_skipped
+                            RewardedAdOutcome.ERROR -> R.string.ad_feedback_error
+                            RewardedAdOutcome.NOT_READY -> R.string.ad_feedback_not_ready
+                        }
+                        scope.launch {
+                            snackbarHostState.showSnackbar(localizedResources.getString(feedbackRes))
+                        }
+                    }
+                )
+            },
+            onSelectTierSound = { tier, sound ->
+                viewModel.setTierSound(tier, sound)
+                val prefs = uiState.preferences.toNotificationCustomization()
+                NotificationHelper.ensureCustomChannel(
+                    context = context,
+                    tier = tier,
+                    sound = sound,
+                    vibration = prefs.vibrationPattern,
+                    language = selectedLanguage
+                )
+            },
+            onSelectVibration = { pattern ->
+                viewModel.setVibrationPattern(pattern)
+            },
+            onSendTierTestNotification = { tier ->
+                NotificationHelper.showTierPreviewNotification(
+                    context = context,
+                    tier = tier,
+                    customization = uiState.preferences.toNotificationCustomization(),
+                    language = selectedLanguage
+                )
+                scope.launch {
+                    snackbarHostState.showSnackbar(localizedResources.getString(R.string.snackbar_test_sent))
+                }
+            },
             onClearCompleted = { viewModel.clearCompleted() },
-            onDismiss = { viewModel.dismissSettings() }
+            onDismiss = {
+                if (lastAdOutcome != RewardedAdOutcome.REWARD_EARNED) {
+                    lastAdOutcome = null
+                }
+                viewModel.dismissSettings()
+            }
         )
     }
 }
